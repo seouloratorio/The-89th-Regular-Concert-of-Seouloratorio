@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스타바트 마테르 디자인 제작 일정</title>
+<meta name="claude:search" content="2027년 3월 2일 드보르작 스타바트 마테르 공연을 위한 디자인·홍보물 제작 일정표입니다. 공연일에서 역산한 업무별 시작일과 마감일을 간트 차트 형태의 막대로 보여 주고, 항목마다 완료 체크를 할 수 있습니다. 깊은 남보라색 머리 영역과 단계별 색 막대로 구성된 공연 제작 타임라인입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5fa,#12101f);--ink:light-dark(#1b1830,#ebe8f6);--mut:light-dark(#615c7a,#a8a3c2);--line:light-dark(#dedbea,#2c2843);--card:light-dark(#fff,#1b1830);--deep:#221c45;--acc:#c9a24a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#f1eefb;padding:40px 0 36px}
+header .sub{color:#c9c2ea;font-size:15px;margin:0 0 10px}
+header h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+header h1 em{font-style:normal;color:var(--acc)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.dd{text-align:right}
+.dd b{display:block;font:800 clamp(44px,8vw,72px)/1 "Noto Serif KR",serif;color:var(--acc)}
+.dd span{font-size:14px;color:#c9c2ea}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.ms div{border-top:2px solid #4a4180;padding-top:10px}
+.ms small{display:block;color:#b3abd9;font-size:13px}
+.ms strong{font-size:18px}
+@media(max-width:700px){.top{grid-template-columns:1fr}.dd{text-align:left}.ms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="sub">서울오라토리오 · 2027년 3월 2일(화) 공연</p>
+        <h1>드보르작 《스타바트 마테르》<br><em>디자인 제작 일정</em></h1>
+      </div>
+      <div class="dd"><b id="dday"></b><span>공연까지</span></div>
+    </div>
+    <div class="ms">
+      <div><small>12월 24일(목)</small><strong>키비주얼 확정</strong></div>
+      <div><small>1월 5일(화) · D-56</small><strong>포스터 공개·예매 오픈</strong></div>
+      <div><small>2월 10일(수)</small><strong>프로그램북 최종 교정</strong></div>
+      <div><small>2월 17일(수) · D-13</small><strong>프로그램북 입고</strong></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.board{padding:32px 0 12px}
+.board h2{font-size:26px;margin-bottom:6px}
+.board p.note{color:var(--mut);margin:0 0 18px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.months,.row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.months{border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.months .lab{padding:10px 14px}
+.track{position:relative}
+.months .track span{position:absolute;top:0;bottom:0;padding:10px 6px;border-left:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border-bottom:0}
+.row .lab{padding:10px 14px;display:flex;gap:10px;align-items:flex-start}
+.row input{width:20px;height:20px;margin:2px 0 0;accent-color:#5b4fb0;flex:none}
+.row .t{font-size:15px;line-height:1.35}
+.row .d{display:block;font-size:13px;color:var(--mut)}
+.row.done .t{text-decoration:line-through;color:var(--mut)}
+.row .track{height:100%;min-height:52px}
+.row .track .bar{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:7px;min-width:8px}
+.row .track .grid{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.today{position:absolute;top:0;bottom:0;border-left:2px solid #d0453a;z-index:1}
+.row.done .bar{opacity:.35}
+.hol{position:absolute;top:0;bottom:0;background:light-dark(#f1e7d0,#2a2414);opacity:.7}
+@media(max-width:700px){.months,.row{grid-template-columns:minmax(0,1fr)}.months .lab{display:none}.months .track{height:34px}.row .track{min-height:26px;margin:0 14px 10px}}
+</style>
+<section class="board">
+  <div class="wrap">
+    <h2>업무별 일정</h2>
+    <p class="note">공연일에서 거꾸로 계산한 일정입니다. 노란 띠는 연휴(성탄·신정·설)로 인쇄소 휴무를 고려해야 하는 기간, 빨간 선은 오늘입니다. 체크한 항목은 이 브라우저에 저장됩니다.</p>
+    <div class="legend" id="legend"></div>
+    <div class="g" id="gantt"></div>
+  </div>
+</section>
+
+<style>
+.tips{padding:24px 0 48px}
+.tips ul{margin:0;padding-left:20px;color:var(--ink)}
+.tips li{margin-bottom:6px}
+.tips h2{font-size:22px;margin-bottom:10px}
+</style>
+<section class="tips">
+  <div class="wrap">
+    <h2>일정상 주의할 점</h2>
+    <ul>
+      <li>키비주얼은 성탄 연휴 전인 12월 24일까지 확정해야 1월 5일 포스터 공개가 가능합니다.</li>
+      <li>포스터 인쇄는 신정 연휴 뒤 1월 4일에 넘겨야 하므로 최종 파일은 12월 31일까지 완성합니다.</li>
+      <li>프로그램북은 설 연휴 전에 1차 디자인을 끝내고, 연휴 뒤 최종 교정 후 인쇄합니다.</li>
+      <li>프로그램북 원고(곡 해설·라틴어 가사 대역·출연진 프로필·단원 명단)는 1월 22일 마감입니다. 원고가 늦어지면 뒤 일정이 모두 밀립니다.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const P={기획:'#8a84ad',디자인:'#5b4fb0',제작:'#c9a24a',홍보:'#3f8f9a',프로그램북:'#a8577a',공연:'#d0453a',사후:'#9a958f'};
+const T=[
+['기획','공연 정보 확정 (일시·장소·지휘·솔리스트·티켓가·후원 로고)','2026-12-14','2026-12-18'],
+['기획','사진 자료 수집 (지휘자·솔리스트 프로필, 합창단 사진)','2026-12-14','2026-12-21'],
+['디자인','시즌 공통 규칙 (서체·그리드·로고 위치·색)','2026-12-15','2026-12-22'],
+['디자인','키비주얼 시안 2~3종','2026-12-16','2026-12-23'],
+['디자인','키비주얼 확정','2026-12-24','2026-12-24'],
+['디자인','포스터·SNS 이미지 디자인, 교정','2026-12-26','2026-12-31'],
+['제작','포스터 인쇄','2027-01-04','2027-01-06'],
+['홍보','포스터·SNS 공개, 홈페이지 배너, 예매 오픈','2027-01-05','2027-01-05'],
+['홍보','포스터 배포 (교회·음대·공연장)','2027-01-07','2027-01-15'],
+['디자인','티켓 디자인','2027-01-11','2027-01-15'],
+['프로그램북','원고 수합 (해설·가사 대역·프로필·명단·인사말)','2027-01-11','2027-01-22'],
+['홍보','SNS 콘텐츠 주 1회 (곡 소개·솔리스트·리허설)','2027-01-12','2027-03-01'],
+['디자인','현수막 디자인','2027-01-18','2027-01-22'],
+['제작','현수막 제작','2027-01-25','2027-01-29'],
+['프로그램북','디자인','2027-01-25','2027-02-03'],
+['홍보','현수막 게시','2027-02-01','2027-02-01'],
+['프로그램북','1차 교정','2027-02-04','2027-02-04'],
+['디자인','현장 사인물 (안내판·포토존·무대 배너)','2027-02-08','2027-02-19'],
+['프로그램북','최종 교정·인쇄 넘김','2027-02-10','2027-02-10'],
+['제작','프로그램북 인쇄·입고','2027-02-11','2027-02-17'],
+['제작','현장 사인물 제작','2027-02-22','2027-02-26'],
+['공연','공연 당일','2027-03-02','2027-03-02'],
+['사후','공연 사진·후기 SNS 게시','2027-03-03','2027-03-09']];
+const HOL=[['2026-12-25','2026-12-25'],['2027-01-01','2027-01-01'],['2027-02-05','2027-02-09']];
+const d=s=>{const[y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const S=d('2026-12-14'),E=d('2027-03-10'),span=(E-S)/864e5;
+const pct=x=>Math.max(0,Math.min(100,((x-S)/864e5)/span*100));
+const show=s=>{const x=d(s);return (x.getMonth()+1)+'/'+x.getDate()};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=Math.round((d('2027-03-02')-today)/864e5);
+document.getElementById('dday').textContent=left>0?'D-'+left:left===0?'D-DAY':'D+'+(-left);
+document.getElementById('legend').innerHTML=Object.entries(P).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('');
+let saved={};try{saved=JSON.parse(localStorage.getItem('sm2027-done')||'{}')}catch(e){}
+const months=[['12월','2026-12-14'],['1월','2027-01-01'],['2월','2027-02-01'],['3월','2027-03-01']];
+const holHTML=HOL.map(([a,b])=>`<div class="hol" style="left:${pct(d(a))}%;width:${pct(new Date(d(b).getTime()+864e5))-pct(d(a))}%"></div>`).join('');
+const gridHTML=months.slice(1).map(([,s])=>`<div class="grid" style="left:${pct(d(s))}%"></div>`).join('');
+const tp=pct(today);const todayHTML=(today>=S&&today<=E)?`<div class="today" style="left:${tp}%"></div>`:'';
+let h=`<div class="months"><div class="lab">업무</div><div class="track">${months.map(([n,s])=>`<span style="left:${pct(d(s))}%">${n}</span>`).join('')}</div></div>`;
+h+=T.map(([p,t,a,b],i)=>{const l=pct(d(a)),w=pct(new Date(d(b).getTime()+864e5))-l;const done=!!saved[i];
+return `<div class="row${done?' done':''}" data-i="${i}"><label class="lab"><input type="checkbox" id="c${i}"${done?' checked':''}><span><span class="t">${t}</span><span class="d">${p} · ${a===b?show(a):show(a)+' – '+show(b)}</span></span></label><div class="track">${holHTML}${gridHTML}${todayHTML}<div class="bar" style="left:${l}%;width:${w}%;background:${P[p]}"></div></div></div>`}).join('');
+const g=document.getElementById('gantt');g.innerHTML=h;
+g.addEventListener('change',e=>{const r=e.target.closest('.row');if(!r)return;const i=r.dataset.i;r.classList.toggle('done',e.target.checked);if(e.target.checked)saved[i]=1;else delete saved[i];try{localStorage.setItem('sm2027-done',JSON.stringify(saved))}catch(x){}});
+}
+</script>
+</body>
+</html>
